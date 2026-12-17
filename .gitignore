@@ -1,0 +1,22 @@
+.Rproj.user
+.Rhistory
+.RData
+.Ruserdata
+*.rds
+.DS_Store
+
+# Chaves SSH: nunca
+id_rsa
+id_ed25519
+*.pem
+*.ppk
+
+# Saída de execução
+log_*.txt
+nohup.out
+Rplots.pdf
+
+# Cache do knitr
+*_cache/
+*_files/figure-latex/
+figure/

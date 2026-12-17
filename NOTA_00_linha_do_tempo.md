@@ -67,6 +67,43 @@ redes ou redes novas com o desenho do artigo da IST).
 **Repositório.** O artigo novo teria um repositório próprio, "Tiempo Ecológico",
 só com o que ele usa. A Solimary vai criá-lo no GitHub.
 
+
+## 17 de dezembro de 2026, mais tarde: a sequência do artigo (proposta)
+
+O Estudo 1 entra como o panorama inicial da estrutura em toda a matriz σp × σz,
+e é a partir dele que se escolhe a fatia em que se estuda a IST, como se
+pensava fazer no início do Estudo 4. A sequência proposta:
+
+1. **Fechar os ajustes do Estudo 1** (decididos com o Miúdo em 17/12, ver a
+   NOTA_00 de `redes_sexuais_cap1`): A_max = 20 no desenho, o NODF só entre os
+   machos relativo às redes reconectadas, cerca de 100 réplicas com critério de
+   precisão, a comparação de modularidade entre o Louvain e o Louvain bipartido
+   numa amostra (material suplementar), e o curveball em C++.
+2. **Fixar, antes de rodar, o critério que escolhe o σz da IST.** O critério não
+   pode usar a estrutura nem a IST que se quer mostrar. Duas opções: σz = 1 como
+   escala de referência (σp lido como múltiplo de σz, como em Millan et al. 2020
+   e no artigo da IST), ou outro critério escrito aqui com data, que use só a
+   curva aleatória.
+3. **Rodar o Estudo 1 completo**: o panorama da modularidade, do aninhamento e
+   dos números de parceiros na matriz σp × σz.
+4. **Tomar a fatia escolhida**: o gradiente inteiro de σp, com o σz escolhido.
+5. **A IST sobre essa fatia**, com o tratamento do artigo da IST (percolação sem
+   tempo, T_c, reconexão, gradiente de A_max), mais a variação do tamanho do
+   surto conforme o primeiro infectado. Se o tempo até o número final de
+   infectados entrar, entra aqui.
+6. **Escrever** com as três partes: montagem, estrutura e propagação.
+
+**Duas decisões antes do passo 1.**
+
+- *O artigo da IST já escrito.* O artigo novo o absorveria, porque a parte de
+  propagação seria quase a mesma. Isso muda a decisão de 19/11, que o mantinha
+  separado.
+- *O mesmo desenho nos dois estudos.* Se as redes do Estudo 1 alimentam a IST,
+  o Estudo 1 precisa da mesma regra de escolha, do mesmo N, do mesmo k e dos
+  mesmos A_max da IST. Hoje o Estudo 1 usa A_max = 10, 40 e 200, e a IST usa 20
+  como valor principal e um gradiente de 5 a 200. O mais simples é rodar o
+  Estudo 1 com o gradiente da IST e usar as mesmas redes na propagação.
+
 ---
 
 ## O que está decidido
@@ -74,6 +111,8 @@ só com o que ele usa. A Solimary vai criá-lo no GitHub.
 - Nada ainda. *(17/12)*
 
 ## O que continua aberto
+
+- **A sequência do artigo (17/12, proposta):** se o artigo novo absorve o artigo da IST já escrito, e se o Estudo 1 roda com o mesmo desenho da IST (N, k, A_max) para que as mesmas redes sirvam às duas partes. Ver a entrada de 17/12, mais tarde.
 
 - **Se a propagação da IST tem tempo.** O Miúdo propôs simular a infecção com o tempo correndo sobre a rede já montada, para medir o tempo até o número final de infectados. A Solimary prefere propor a percolação sem tempo do artigo da IST, se for defensável para os revisores, com os argumentos da entrada de 17/12. *(17/12)*
 - **Que parte do Estudo 1 entra:** valor de σz, valores de A_max, e se as redes são as mesmas do Estudo 1 ou novas, com o desenho do artigo da IST. *(17/12)*

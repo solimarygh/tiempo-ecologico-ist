@@ -153,10 +153,11 @@ fatia (entrada anterior).
 
 - **O artigo novo absorve o artigo da IST**, que fica em `redes_sexuais_cap1` como referência. *(17/12)*
 - **O Estudo 1 é a base da IST, com o mesmo desenho**; as redes da IST são novas, com sementes distintas. *(17/12)*
+- **Estudo 1 sem seleção natural, com 200 redes por combinação e o gradiente de A_max da IST (5 a 200); as tribos e o maior componente gravados em cada rede.** Implementado em `redes_sexuais_cap1` (commit c67233b). *(17/12)*
 
 ## O que continua aberto
 
-- **O desenho comum do Estudo 1 e da IST:** se k = 10 e 20 ficam no Estudo 1 ou vão para a sensibilidade, e se a metade com seleção natural entra. Ver a entrada de 17/12, noite.
+- **O desenho comum do Estudo 1 e da IST:** se k = 10 e 20 ficam no Estudo 1 ou vão para a sensibilidade. Ver a entrada de 17/12, noite.
 
 - **Se a propagação da IST tem tempo.** O Miúdo propôs simular a infecção com o tempo correndo sobre a rede já montada, para medir o tempo até o número final de infectados. A Solimary prefere propor a percolação sem tempo do artigo da IST, se for defensável para os revisores, com os argumentos da entrada de 17/12. *(17/12)*
 - **Que parte do Estudo 1 entra:** valor de σz, valores de A_max, e se as redes são as mesmas do Estudo 1 ou novas, com o desenho do artigo da IST. *(17/12)*

@@ -84,6 +84,14 @@ pensava fazer no início do Estudo 4. A sequência proposta:
    escala de referência (σp lido como múltiplo de σz, como em Millan et al. 2020
    e no artigo da IST), ou outro critério escrito aqui com data, que use só a
    curva aleatória.
+   *Posição da Solimary (17/12), a discutir com o Miúdo:* o Estudo 1 é
+   exploratório, feito justamente para orientar a etapa seguinte, de modo que
+   escolher a combinação depois de vê-lo não é um teste de hipótese a
+   posteriori. Ela prefere escolher um σz que faça sentido biológico, e o de
+   Millan et al. (2020) lhe parece bom. Para que a escolha fique defensável: a
+   combinação escolhida e a razão ficam escritas aqui com data antes de rodar a
+   IST, o artigo diz que ela saiu da exploração do Estudo 1, e a IST roda sobre
+   redes novas, com sementes distintas das do Estudo 1.
 3. **Rodar o Estudo 1 completo**: o panorama da modularidade, do aninhamento e
    dos números de parceiros na matriz σp × σz.
 4. **Tomar a fatia escolhida**: o gradiente inteiro de σp, com o σz escolhido.

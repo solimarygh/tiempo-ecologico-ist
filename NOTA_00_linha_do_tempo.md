@@ -157,7 +157,7 @@ fatia (entrada anterior).
 
 ## O que continua aberto
 
-- **O desenho comum do Estudo 1 e da IST:** se k = 10 e 20 ficam no Estudo 1 ou vão para a sensibilidade. Ver a entrada de 17/12, noite.
+- **O k da IST**, a escolher a partir do Estudo 1 (que roda com k = 5, 10 e 20), com a razão escrita aqui antes de rodar a IST, como o σz. *(17/12)*
 
 - **Se a propagação da IST tem tempo.** O Miúdo propôs simular a infecção com o tempo correndo sobre a rede já montada, para medir o tempo até o número final de infectados. A Solimary prefere propor a percolação sem tempo do artigo da IST, se for defensável para os revisores, com os argumentos da entrada de 17/12. *(17/12)*
 - **Que parte do Estudo 1 entra:** valor de σz, valores de A_max, e se as redes são as mesmas do Estudo 1 ou novas, com o desenho do artigo da IST. *(17/12)*

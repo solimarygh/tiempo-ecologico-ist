@@ -112,15 +112,51 @@ pensava fazer no início do Estudo 4. A sequência proposta:
   como valor principal e um gradiente de 5 a 200. O mais simples é rodar o
   Estudo 1 com o gradiente da IST e usar as mesmas redes na propagação.
 
+
+## 17 de dezembro de 2026, noite: o artigo novo absorve o da IST, e o desenho é um só
+
+Decidido pela Solimary:
+
+- **O artigo novo absorve o artigo da IST já escrito.** Tudo o que existe dele
+  (os dois Rmd, os apêndices, os scripts 30 a 37, a página interativa, as
+  apresentações) fica em `redes_sexuais_cap1` como referência, sem apagar nada.
+- **O Estudo 1 é a base da IST, e os desenhos têm que coincidir.**
+
+O que hoje difere entre os dois, e precisa ser reconciliado antes de rodar o
+Estudo 1 de novo (valores de `Fase_Controle.R` e de `30_desenho_IST.R`):
+
+| | Estudo 1 hoje | IST hoje |
+|---|---|---|
+| Regra de escolha | melhor de *n*, sem regra de escape | a mesma (o passo 1 da IST usa o motor dos Estudos 1 e 2) |
+| Machos e fêmeas | 200 e 200 | 200 e 200 |
+| σp | 0.2 a 2.0, sete valores | os mesmos sete |
+| σz | os mesmos sete valores, cruzados com σp | 1 |
+| A_max | 10, 40 e 200 | 20 (principal) e o gradiente 5, 10, 20, 40, 80, 200 |
+| k | 5, 10 e 20 | 5 (3 e 10 na sensibilidade) |
+| Seleção natural | com e sem | sem |
+| Réplicas | 20 (exploração); cerca de 100 decidido em 17/12 | 200 redes por combinação |
+
+Para coincidir, o Estudo 1 passaria a usar o gradiente de A_max da IST (5, 10,
+20, 40, 80, 200). Ficam abertos: se k = 10 e 20 continuam no Estudo 1 ou se o
+Estudo 1 fica com k = 5 e os outros k vão para a sensibilidade, como na IST; e
+se a metade com seleção natural entra num artigo sem evolução (a seleção de
+viabilidade age dentro da geração e é ecológica, mas acrescenta uma decisão de
+desenho).
+
+As redes da IST continuam sendo novas, com sementes distintas das do Estudo 1:
+o mesmo desenho, e não as mesmas redes, porque o Estudo 1 é o que escolhe a
+fatia (entrada anterior).
+
 ---
 
 ## O que está decidido
 
-- Nada ainda. *(17/12)*
+- **O artigo novo absorve o artigo da IST**, que fica em `redes_sexuais_cap1` como referência. *(17/12)*
+- **O Estudo 1 é a base da IST, com o mesmo desenho**; as redes da IST são novas, com sementes distintas. *(17/12)*
 
 ## O que continua aberto
 
-- **A sequência do artigo (17/12, proposta):** se o artigo novo absorve o artigo da IST já escrito, e se o Estudo 1 roda com o mesmo desenho da IST (N, k, A_max) para que as mesmas redes sirvam às duas partes. Ver a entrada de 17/12, mais tarde.
+- **O desenho comum do Estudo 1 e da IST:** se k = 10 e 20 ficam no Estudo 1 ou vão para a sensibilidade, e se a metade com seleção natural entra. Ver a entrada de 17/12, noite.
 
 - **Se a propagação da IST tem tempo.** O Miúdo propôs simular a infecção com o tempo correndo sobre a rede já montada, para medir o tempo até o número final de infectados. A Solimary prefere propor a percolação sem tempo do artigo da IST, se for defensável para os revisores, com os argumentos da entrada de 17/12. *(17/12)*
 - **Que parte do Estudo 1 entra:** valor de σz, valores de A_max, e se as redes são as mesmas do Estudo 1 ou novas, com o desenho do artigo da IST. *(17/12)*

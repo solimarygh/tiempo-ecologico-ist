@@ -292,6 +292,23 @@ O script é `40_Redes_adicionais_Estudo1.R`, em `redes_sexuais_cap1`. Antes da
 rodada, ele regenerou 394 redes já gravadas (réplicas 1 e 200 das 197
 combinações) com valores idênticos nas 31 colunas.
 
+## 28 de dezembro de 2026, à tarde: o código e os resultados do Estudo 1 passam para este repositório
+
+Decidido pela Solimary: este repositório guarda tudo o que é preciso para o
+Estudo 1 e, depois, para a IST. Vieram de `redes_sexuais_cap1` (commit 86a8846)
+o modelo, os scripts do Estudo 1, com nomes novos, as 705 600 redes, a rodada de
+agosto e as tabelas e figuras da revisão. O README traz a correspondência entre
+os nomes. O repositório continua público, por ora.
+
+- As funções do modelo são cópia literal, sem as da evolução. Conferência: 794
+  redes regeneradas aqui são idênticas às gravadas nas 31 colunas, e a revisão
+  refeita aqui dá as mesmas quatro tabelas.
+- As duas verificações de coerência, que tinham rodado à parte, agora fazem parte
+  de `03_Estudo1_revisar.R`.
+- As 800 redes a mais das 197 combinações estão rodando em `redes_sexuais_cap1` e
+  entram aqui quando terminarem.
+- Os scripts da IST ainda não vieram: entram depois da escolha do σz e do k.
+
 ---
 
 ## O que está decidido

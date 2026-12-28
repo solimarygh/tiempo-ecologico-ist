@@ -14,8 +14,13 @@ que vier de lá entra aqui copiado, com uma linha no cabeçalho dizendo de qual
 arquivo e de qual commit veio.
 
 **A ideia ainda não está fechada** (reunião de 17/12/2026, ver
-`NOTA_00_linha_do_tempo.md`). Nada de código de simulação antes de as decisões
-abertas da NOTA_00 serem conversadas com o Miúdo.
+`NOTA_00_linha_do_tempo.md`). O código e os resultados do Estudo 1 estão aqui
+desde 28/12/2026, a pedido da Solimary. A IST só roda depois de o σz e o k serem
+escolhidos, com a razão escrita na NOTA_00.
+
+**Este repositório é público no GitHub** (confirmado pela Solimary em
+28/12/2026, por ora). Antes de subir algo novo que não seja código ou resultado
+do artigo, perguntar.
 
 ---
 
@@ -96,6 +101,17 @@ Os relatórios são escritos em **primeira pessoa**: quem relata é a Solimary.
   os valores usa sementes distintas da que os testa (as sementes de cada script). Se um valor já usado não seguiu isso, propor refazer, mesmo
   que seja preciso rodar de novo. Pedido dela em 20/10/2026, quando os dois β da
   produção estavam justificados com o barrido feito depois deles.
+
+---
+
+## O modelo e as sementes
+
+`00_modelo.R` é cópia literal do motor de `redes_sexuais_cap1`. A semente de cada
+rede é `SEED_BASE` + índice global, e o índice depende da ordem das linhas em
+`01_Estudo1_desenho.R`: mudar a ordem dos fatores ou uma linha que sorteia muda
+todas as redes. Depois de editar qualquer um dos dois, rodar `MODO=teste` em
+`04_Estudo1_redes_adicionais.R`, que regenera redes gravadas e exige valores
+idênticos.
 
 ---
 

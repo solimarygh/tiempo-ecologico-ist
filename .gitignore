@@ -3,6 +3,10 @@
 .RData
 .Ruserdata
 *.rds
+# ...menos as redes do Estudo 1, que os outros scripts leem
+!Resultados/Estudo1/Dados/*.rds
+*_backup.rds
+*_backup.rds.tmp
 .DS_Store
 
 # Chaves SSH: nunca

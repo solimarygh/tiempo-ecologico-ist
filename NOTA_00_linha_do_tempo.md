@@ -325,8 +325,14 @@ As 157 600 redes novas rodaram em 40 minutos no Mac, sem falhas. Estão em
   corrigido de 4,3. A proporção fica um pouco acima do esperado, e as
   comparações não são independentes, porque as medidas vêm das mesmas redes.
 
-O `panorama.csv` e as figuras do panorama ainda usam só as 200 primeiras redes de
-cada combinação.
+**O panorama refeito com todas as redes (mesmo dia).** O `panorama.csv` e as três
+figuras agora usam as 1000 redes das 197 combinações e as 200 das outras. A tabela
+ganhou o número de redes e o erro-padrão das médias de tribos e do maior
+componente. Nas 197, a média de tribos mudou no máximo 1,2 (de 43,0 para 41,8, sob
+a gaussiana, com σp = 2, σz = 1,2, A_max = 5 e k = 20), e o maior componente, no
+máximo 2,7 pontos percentuais (de 83,2% para 80,5%, sob a gaussiana, com σp = 1,5,
+σz = 0,5, A_max = 200 e k = 10). As faixas da entrada da revisão, acima, são das
+200 primeiras redes. O σz e o k continuam por escolher.
 
 ---
 

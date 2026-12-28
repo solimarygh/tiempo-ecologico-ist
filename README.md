@@ -98,6 +98,9 @@ as figuras basta o script 03:
 LC_ALL=en_US.UTF-8 Rscript 03_Estudo1_revisar.R
 ```
 
+O panorama do script 03 inclui as redes a mais do script 04. Ao refazer tudo do
+zero, a ordem é 02, 03, 04 (`MODO=rodar` e `MODO=revisar`) e 03 outra vez.
+
 Para conferir que o modelo ainda produz as mesmas redes, depois de editar
 `00_modelo.R`:
 

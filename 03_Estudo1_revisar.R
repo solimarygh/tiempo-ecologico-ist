@@ -76,11 +76,20 @@ print(prec[, .(cumprem = sum(razao <= 1), nao = sum(razao > 1), razao_max = max(
 fora <- unique(prec[razao > 1, ..chave]); cat("Combinações com alguma medida fora:", nrow(fora), "de 3528\n")
 
 # 3. Panorama ----------------------------------------------------------
-x[, com_parceiro := 200 * (2 - prop_femeas_sem_acasalar - prop_machos_sem_acasalar)]
-pan <- x[, .(tribos = mean(n_tribos), prop_uma_tribo = mean(n_tribos == 1),
+# Aqui entram também as 800 redes a mais das 197 combinações (script 04), se já
+# rodaram. A média é por combinação, então nenhuma combinação pesa mais.
+arq_ad <- file.path(DIR_DADOS, "redes_adicionais_rep201-1000.rds")
+xt <- if (file.exists(arq_ad)) rbind(x, as.data.table(readRDS(arq_ad))) else copy(x)
+stopifnot(!anyDuplicated(xt, by = c(chave, "replica")))
+xt[, com_parceiro := 200 * (2 - prop_femeas_sem_acasalar - prop_machos_sem_acasalar)]
+pan <- xt[, .(redes = .N, tribos = mean(n_tribos), ep_tribos = sd(n_tribos) / sqrt(.N),
+             prop_uma_tribo = mean(n_tribos == 1),
              maior_pct_populacao = 100 * mean(frac_maior_componente),
+             ep_maior_pct_populacao = 100 * sd(frac_maior_componente) / sqrt(.N),
              com_parceiro_pct = 100 * mean(com_parceiro) / 400,
              maior_pct_com_parceiro = 100 * mean(maior_componente / com_parceiro)), by = chave]
+stopifnot(nrow(pan) == 3528)
+print(pan[, .(combinacoes = .N), by = redes])
 fwrite(pan, file.path(saida, "panorama.csv"))
 
 nomes <- c(uniform = "Aleatória", gaussian = "Gaussiana", sigmoid = "Sigmoide", "u-shaped" = "Disruptiva")
@@ -95,9 +104,9 @@ mapa <- function(d, v, titulo, legenda, ...) ggplot(d, aes(factor(sigma_z), fact
         plot.title = element_text(size = 11), strip.text = element_text(colour = "#191919"))
 for (kk in c(5, 10, 20)) {
   d <- pan[k_fixo == kk]
-  p <- mapa(d, "tribos", sprintf("Número médio de tribos em 200 redes, com k = %d", kk), "Tribos\n(escala log)",
+  p <- mapa(d, "tribos", sprintf("Número médio de tribos por rede, com k = %d", kk), "Tribos\n(escala log)",
             trans = "log10", limits = c(1, 60), breaks = c(1, 3, 10, 30)) /
-       mapa(d, "maior_pct_populacao", sprintf("Maior componente médio em 200 redes, com k = %d", kk), "% da\npopulação",
+       mapa(d, "maior_pct_populacao", sprintf("Tamanho médio do maior componente, com k = %d", kk), "% da\npopulação",
             limits = c(0, 100))
   ggsave(file.path(saida, sprintf("panorama_k%d.png", kk)), p, width = 10, height = 13.5, dpi = 150, bg = "white")
 }

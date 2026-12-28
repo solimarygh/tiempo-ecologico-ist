@@ -270,6 +270,28 @@ ficam sem comparação.
 de 13/12, ou se as combinações que falham na versão mais exigente ganham mais
 redes.
 
+## 28 de dezembro de 2026, mais tarde: 800 redes a mais nas 197 combinações (escrito antes de rodar)
+
+Decidido pela Solimary: as 197 combinações que falham na versão mais exigente do
+critério de precisão ganham mais redes. As outras 3331 ficam com 200.
+
+- **Quantas.** 800 redes a mais em cada uma, 1000 no total, o mesmo número para
+  as 197. O pior caso pedia 729 redes, e essa conta usa um desvio-padrão estimado
+  com 200 redes, com erro de cerca de 5% (10% no número de redes); 1000 deixa
+  margem. O número fica fixo: a rodada não para quando a precisão é atingida, nem
+  continua até atingi-la.
+- **Sementes.** As réplicas 201 a 1000 continuam o índice global de
+  `Fase_Controle.R`, sem repetir nenhuma semente das 705 600 redes.
+- **Alvo.** Continua sendo 0,1 desvio-padrão das 705 600 redes do desenho
+  original, para que as redes novas não o mudem.
+- **O que conferir depois.** Quantas das 197 passam com 1000 redes, nomeando as
+  que ainda falharem, e se as médias das 800 redes novas concordam com as das 200
+  primeiras.
+
+O script é `40_Redes_adicionais_Estudo1.R`, em `redes_sexuais_cap1`. Antes da
+rodada, ele regenerou 394 redes já gravadas (réplicas 1 e 200 das 197
+combinações) com valores idênticos nas 31 colunas.
+
 ---
 
 ## O que está decidido

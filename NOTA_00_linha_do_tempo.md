@@ -147,6 +147,46 @@ As redes da IST continuam sendo novas, com sementes distintas das do Estudo 1:
 o mesmo desenho, e não as mesmas redes, porque o Estudo 1 é o que escolhe a
 fatia (entrada anterior).
 
+
+## 21 de dezembro de 2026: o Estudo 1 rodou completo, e o que revisar primeiro
+
+**Estado.** O Estudo 1 rodou no Mac da Solimary com o desenho de 17/12
+(`Fase_Controle.R` em `redes_sexuais_cap1`, commit ad875ac e seguintes): 4
+curvas × 7 σp × 7 σz × 6 A_max (5, 10, 20, 40, 80, 200) × 3 k (5, 10, 20) ×
+200 redes = 705 600 redes, sem seleção natural, com as tribos e o maior
+componente gravados em cada rede. Rodou em duas metades, sem falhas:
+
+- `Resultados_Artigo/Fase_Controle/Dados/resultados_Controle_TE_rep1-100.rds`
+  (352 800 linhas, 28 MB)
+- `Resultados_Artigo/Fase_Controle/Dados/resultados_Controle_TE_rep101-200.rds`
+  (352 800 linhas, 28 MB)
+
+Os arquivos estão só no Mac (os `.rds` ficam fora do git). A próxima conversa
+começa com a Solimary trazendo os dois.
+
+Sobre a máquina: o MacBook Air tem 8 núcleos (4 de desempenho). Com
+`N_CORES=20` travou e o backup ficou com 0 bytes; com `N_CORES=6` cada metade
+levou cerca de uma hora. O backup agora é gravado por troca de nome (commit
+75e8ad3), e um corte no meio da gravação não o apaga mais.
+
+**O que revisar primeiro, na ordem:**
+
+1. **Precisão**, com o critério de 13/12 (NOTA_00 de `redes_sexuais_cap1`): a
+   meia-largura do intervalo de 95% da média de cada medida de rede, em cada
+   combinação, contra o alvo de 0,1 desvio-padrão do estudo inteiro. Dizer
+   quantas combinações passam e nomear as que não passam.
+2. **O panorama das tribos e do maior componente** na matriz σp × σz, por
+   curva, A_max e k.
+3. **A comparação com a rodada de agosto** nas combinações em comum (A_max =
+   10, 40 e 200, sem seleção natural), para conferir que o desenho novo
+   reproduz o antigo.
+
+Depois disso, com o panorama em mãos: escolher o σz e o k da IST, com a razão
+escrita aqui com data antes de rodar a IST (entradas de 17/12). Continuam
+pendentes, de antes: o modelo nulo do curveball (modularidade e NODF relativos)
+e a comparação de modularidade entre o Louvain e o Louvain bipartido, com o
+critério proposto em 17/12 ainda a confirmar.
+
 ---
 
 ## O que está decidido

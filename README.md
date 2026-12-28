@@ -22,7 +22,7 @@ A evolução, a demografia e a coevolução ficam para um segundo artigo.
 |---|---|
 | Estudo 1: redes simuladas | Pronto: 705 600 redes |
 | Estudo 1: revisão | Pronta (NOTA_00, 28/12/2026) |
-| Estudo 1: 800 redes a mais em 197 combinações | Em andamento |
+| Estudo 1: 800 redes a mais em 197 combinações | Pronto: 157 600 redes, e todas as combinações cumprem o critério de precisão |
 | Escolha do σz e do k da IST | Por fazer, com a razão escrita na NOTA_00 antes de rodar a IST |
 | IST sobre as redes | Por fazer |
 
@@ -71,7 +71,7 @@ redes em cada uma.
 |---|---|
 | `redes_rep1-100.rds`, `redes_rep101-200.rds` | As 705 600 redes do desenho |
 | `rodada_agosto.rds` | A rodada de agosto de 2026, com 20 réplicas, usada só na comparação |
-| `redes_adicionais_rep201-1000.rds` | As 800 redes a mais das 197 combinações (entra quando a rodada terminar) |
+| `redes_adicionais_rep201-1000.rds` | As 800 redes a mais das 197 combinações |
 
 As colunas que mais se usam:
 

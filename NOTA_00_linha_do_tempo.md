@@ -309,6 +309,25 @@ os nomes. O repositório continua público, por ora.
   entram aqui quando terminarem.
 - Os scripts da IST ainda não vieram: entram depois da escolha do σz e do k.
 
+## 28 de dezembro de 2026, fim da tarde: com 1000 redes, as 197 combinações passam
+
+As 157 600 redes novas rodaram em 40 minutos no Mac, sem falhas. Estão em
+`Resultados/Estudo1/Dados/redes_adicionais_rep201-1000.rds`, e a revisão delas em
+`Resultados/Estudo1/Revisao/precisao_197_com_1000_redes.csv`.
+
+- **Precisão.** As 197 combinações passam nas 14 medidas, na versão mais exigente
+  do critério. O pior caso é o número de tribos sob a gaussiana, com σp = σz =
+  1,5, A_max = 5 e k = 20: a meia-largura é 0,83 do alvo (0,45 tribo). Como as
+  outras 3331 já passavam com 200 redes, o Estudo 1 inteiro cumpre o critério.
+- **Redes novas contra as 200 primeiras.** A diferença entre as duas médias passa
+  de 1,96 erro-padrão em 6,5% de 2632 comparações (de 4,9% a 7,7%, conforme a
+  medida; 5% esperado). A maior diferença é de 3,8 erros-padrão, abaixo do limite
+  corrigido de 4,3. A proporção fica um pouco acima do esperado, e as
+  comparações não são independentes, porque as medidas vêm das mesmas redes.
+
+O `panorama.csv` e as figuras do panorama ainda usam só as 200 primeiras redes de
+cada combinação.
+
 ---
 
 ## O que está decidido
@@ -316,6 +335,7 @@ os nomes. O repositório continua público, por ora.
 - **O artigo novo absorve o artigo da IST**, que fica em `redes_sexuais_cap1` como referência. *(17/12)*
 - **O Estudo 1 é a base da IST, com o mesmo desenho**; as redes da IST são novas, com sementes distintas. *(17/12)*
 - **Estudo 1 sem seleção natural, com 200 redes por combinação e o gradiente de A_max da IST (5 a 200); as tribos e o maior componente gravados em cada rede.** Implementado em `redes_sexuais_cap1` (commit c67233b). *(17/12)*
+- **197 combinações do Estudo 1 têm 1000 redes, e as outras 3331 têm 200.** Com isso, todas cumprem a versão mais exigente do critério de precisão. *(28/12)*
 
 ## O que continua aberto
 

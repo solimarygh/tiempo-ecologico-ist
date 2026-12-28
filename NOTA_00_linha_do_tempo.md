@@ -187,6 +187,89 @@ pendentes, de antes: o modelo nulo do curveball (modularidade e NODF relativos)
 e a comparação de modularidade entre o Louvain e o Louvain bipartido, com o
 critério proposto em 17/12 ainda a confirmar.
 
+## 28 de dezembro de 2026: a revisão do Estudo 1 (precisão, panorama e comparação com agosto)
+
+A revisão seguiu a ordem de 21/12 e não rodou nenhuma simulação nova. O σz e o k
+da IST continuam por escolher. As tabelas e as figuras saem de
+`39_Revisao_Estudo1_TE.R`, em `redes_sexuais_cap1`, e ficam em
+`Resultados_Artigo/Fase_Controle/Revisao_TE/`. As duas verificações de coerência
+rodaram à parte e ainda não estão nesse script.
+
+**Integridade.** As duas metades somam 705 600 redes: 3528 combinações com 200
+réplicas cada uma, nenhuma repetida e nenhum NA nas medidas.
+
+**Coerência.**
+
+- *k com A_max = 5 e 10.* Com A_max = 5, k = 5, 10 e 20 dão a mesma
+  distribuição, e com A_max = 10, k = 10 e 20 também, como esperado, porque
+  nenhuma fêmea pode ter mais parceiros do que os machos que encontra. Em 13
+  medidas e 196 combinações por par de k, a proporção de diferenças com p < 0,05
+  vai de 2,6% a 8,7%, conforme a medida (5% esperado), e a maior diferença, de
+  3,9 erros-padrão, fica abaixo do limite corrigido de 4,6.
+- *Curva aleatória.* As tribos e o maior componente não mudam com σp nem com σz:
+  de 63 testes, 6 dão p < 0,05 (3 esperados), e nenhum resiste à correção de Holm
+  (menor p corrigido: 0,16).
+
+**1. Precisão.** O critério de 13/12 calcula o número de redes com o
+desvio-padrão da curva aleatória. Por essa conta bastam 60 redes (a medida que
+mais pede é o número de tribos), e as 200 cumprem o critério. A revisão aplicou
+também uma versão mais exigente, combinação por combinação e com o desvio-padrão
+de cada curva: 3331 das 3528 combinações passam em todas as medidas, e 197 falham
+em pelo menos uma. A curva aleatória passa em todas.
+
+| Medida | Passam | Não passam | Onde falham | Redes para o pior caso |
+|---|---|---|---|---|
+| Número de tribos | 3427 | 101 | gaussiana e disruptiva, A_max = 5 e 10 | 729 |
+| Maior componente | 3476 | 52 | gaussiana, A_max = 80 (k = 5) e 200 (k = 5 e 10) | 617 |
+| Parceiras por macho, entre os machos com parceira | 3492 | 36 | sigmoide (34) e disruptiva (2), A_max = 200 | 543 |
+| Aninhamento (NODF) | 3521 | 7 | gaussiana (1), A_max = 80, k = 20; sigmoide (6), A_max = 200, k = 20 | 409 |
+| I_s | 3526 | 2 | disruptiva, A_max = 200, k = 5 | 424 |
+
+As outras nove medidas passam nas 3528 combinações: modularidade, centralização,
+fêmeas sem parceiro, machos sem parceira, parceiros por fêmea, fêmeas que chegam
+a k, número de parcerias, machos aceitos e taxa de aceitação. No pior caso, a
+meia-largura é de 1,03 tribo e de 11,4 indivíduos (de 400) no maior componente.
+A lista das combinações que falham, uma a uma, está em
+`precisao_nao_cumprem.csv`.
+
+**2. Panorama das tribos e do maior componente.** Cada valor é a média das 200
+redes de uma combinação, e cada faixa cobre as 49 combinações de σp × σz. O maior
+componente vem em % da população de 400.
+
+- *Aleatória.* Com A_max = 5, 4,0 a 4,8 tribos e maior componente de 92% a 93%.
+  Com A_max = 10, no máximo 1,06 tribo, e com 20 ou mais, uma só; o maior
+  componente passa de 99%.
+- *Gaussiana.* Com A_max = 5, as tribos vão de 1,0 (σp = σz = 0,2) a 56 ou 57
+  (σp = σz = 2), e o maior componente, de 99% a 9% ou 10%, conforme o k. O máximo
+  de tribos cai para 21 ou 22 com A_max = 10 e para cerca de 7 com A_max = 20.
+  Com A_max = 200 o k muda o resultado: 1,7 a 10,4 tribos com k = 5, no máximo
+  1,9 com k = 10 e no máximo 1,2 com k = 20. Com k = 5, o maior componente fica
+  entre 29% e 76%. Uma explicação possível, ainda não testada: cada fêmea
+  encontra todos os machos e acasala com os 5 de traço mais próximo da sua
+  preferência, e fêmeas de preferências distantes não têm machos em comum.
+- *Sigmoide.* No máximo 5,9 tribos em todo o desenho. Com A_max = 200 e k = 5, o
+  maior componente reúne 51% a 68% da população.
+- *Disruptiva.* Com σp = σz = 0,2, 54 tribos com A_max = 5 e 26 com A_max = 10, o
+  canto oposto ao da gaussiana. Com A_max = 200, no máximo 2,8 tribos (k = 5).
+
+*O maior componente pequeno tem duas causas.* Com A_max = 200 e k = 5, o maior
+componente da sigmoide e o da disruptiva reúnem pelo menos 95% dos indivíduos com
+parceiro: ele é pequeno porque muitos machos ficam sem parceira. Na gaussiana ele
+chega a 31% dos indivíduos com parceiro, porque a rede se divide. O
+`panorama.csv` traz as duas frações.
+
+**3. Comparação com agosto** (`resultados_Controle_bestOfN.rds`, 20 réplicas).
+As 1764 combinações em comum reproduzem a rodada antiga nas 8 medidas de rede que
+agosto gravou. As médias das duas rodadas têm correlação acima de 0,999 em cada
+medida, e 94% a 95% das diferenças ficam dentro de 2 erros-padrão. Num teste de
+permutação, 11 de 11 751 comparações dão p < 0,001, e 11,8 seriam esperadas por
+acaso. Agosto não gravou as tribos nem o maior componente, e essas duas medidas
+ficam sem comparação.
+
+**A decidir, antes de escolher o σz e o k:** se as 200 redes ficam, pelo critério
+de 13/12, ou se as combinações que falham na versão mais exigente ganham mais
+redes.
+
 ---
 
 ## O que está decidido

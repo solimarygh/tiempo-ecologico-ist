@@ -23,6 +23,7 @@ A evolução, a demografia e a coevolução ficam para um segundo artigo.
 | Estudo 1: redes simuladas | Pronto: 705 600 redes |
 | Estudo 1: revisão | Pronta (NOTA_00, 28/12/2026) |
 | Estudo 1: 800 redes a mais em 197 combinações | Pronto: 157 600 redes, e todas as combinações cumprem o critério de precisão |
+| Estudo 1: efeito do σp e página interativa | Pronto: `Estudo1_interativo.html` |
 | Escolha do σz e do k da IST | Por fazer, com a razão escrita na NOTA_00 antes de rodar a IST |
 | IST sobre as redes | Por fazer |
 
@@ -59,6 +60,9 @@ redes em cada uma.
 | `02_Estudo1_simular.R` | Simula as redes |
 | `03_Estudo1_revisar.R` | Integridade, coerência, precisão, panorama e comparação com agosto |
 | `04_Estudo1_redes_adicionais.R` | As 800 redes a mais nas combinações menos precisas |
+| `05_Estudo1_dados_da_pagina.R` | O efeito do σp em cada medida, e a montagem da página interativa |
+| `Estudo1_interativo_modelo.html` | O texto e o código da página, sem os dados |
+| `Estudo1_interativo.html` | A página pronta, em espanhol, gerada pelo script 05: abre com dois cliques |
 | `Resultados/Estudo1/Dados/` | As redes: uma linha por rede, com as suas medidas |
 | `Resultados/Estudo1/Revisao/` | As tabelas e as figuras da revisão |
 | `NOTA_00_linha_do_tempo.md` | As decisões, com data, e o que continua aberto |
@@ -100,6 +104,13 @@ LC_ALL=en_US.UTF-8 Rscript 03_Estudo1_revisar.R
 
 O panorama do script 03 inclui as redes a mais do script 04. Ao refazer tudo do
 zero, a ordem é 02, 03, 04 (`MODO=rodar` e `MODO=revisar`) e 03 outra vez.
+
+A página interativa se refaz com o script 05. As correções de texto vão em
+`Estudo1_interativo_modelo.html`, porque `Estudo1_interativo.html` é gerado:
+
+```bash
+LC_ALL=en_US.UTF-8 Rscript 05_Estudo1_dados_da_pagina.R
+```
 
 Para conferir que o modelo ainda produz as mesmas redes, depois de editar
 `00_modelo.R`:

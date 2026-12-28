@@ -334,6 +334,35 @@ máximo 2,7 pontos percentuais (de 83,2% para 80,5%, sob a gaussiana, com σp = 
 σz = 0,5, A_max = 200 e k = 10). As faixas da entrada da revisão, acima, são das
 200 primeiras redes. O σz e o k continuam por escolher.
 
+## 28 de dezembro de 2026, noite: o efeito do σp na rede e a página interativa
+
+`Estudo1_interativo.html` reúne os resultados do Estudo 1, em espanhol. O script
+`05_Estudo1_dados_da_pagina.R` calcula os números e monta a página. Nenhuma rede
+nova foi guardada: a página sorteia redes no navegador só para mostrá-las.
+
+Comparei σp = 2 com σp = 0,2 em cada uma das 126 combinações de σz, A_max e k. Uma
+medida "muda" quando a diferença passa de 1,96 erro-padrão. Em cada célula, em
+quantas combinações a medida desce / não muda / sobe:
+
+| Medida | Gaussiana | Sigmoide | Disruptiva |
+|---|---|---|---|
+| Machos sem parceira | 96 / 1 / 29 | 98 / 0 / 28 | 119 / 1 / 6 |
+| Fêmeas sem parceiro | 0 / 0 / 126 | 0 / 0 / 126 | 43 / 83 / 0 |
+| Oportunidade de seleção sexual, I_s | 97 / 0 / 29 | 86 / 1 / 39 | 119 / 0 / 7 |
+| Tribos | 1 / 9 / 116 | 21 / 27 / 78 | 40 / 64 / 22 |
+
+- **Controle.** Na aleatória, entre 117 e 124 das 126 combinações não mudam,
+  conforme a medida.
+- **Gaussiana: o mínimo de machos sem parceira.** O σp com menos machos sem
+  parceira é igual ao σz em 44 das 126 combinações, maior em 70 e menor em 12. Ele
+  nunca desce quando o σz sobe. O σp vai só até 2, então o mínimo pode estar além.
+- **Conferência da página.** O modelo do navegador, em 60 combinações com 100 redes
+  cada, difere das médias guardadas em mais de 1,96 erro-padrão em 4,8% de 187
+  comparações (5% esperado).
+- A modularidade e o NODF são valores brutos: falta o modelo nulo.
+
+O σz e o k da IST continuam por escolher.
+
 ---
 
 ## O que está decidido

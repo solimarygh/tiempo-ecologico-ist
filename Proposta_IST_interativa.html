@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>A IST na rede, com e sem tempo</title>
+<meta name="claude:search" content="Página interativa em português que compara duas formas de simular uma infecção sexualmente transmissível numa rede de acasalamento, sem tempo e com tempo. Duas redes lado a lado, com a mesma população e o mesmo primeiro infectado, uma linha com os infectados por semana, uma tabela comparativa e uma lista de decisões para marcar numa reunião.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;800&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1a19);--ink:light-dark(#16201f,#e8f1ef);--soft:light-dark(#4a5856,#a9bbb7);--line:light-dark(#d7e3e0,#2c3b39);--card:light-dark(#eef6f4,#172624);--teal:light-dark(#2f8577,#5cc4b2);--coral:light-dark(#d9573b,#ff8a6e);--faint:light-dark(#b9c8c4,#46615c);--c0:light-dark(#6f7b79,#93a19e);--c1:light-dark(#2a78d6,#5a9fee);--c2:light-dark(#c2570c,#d9742b);--c3:light-dark(#a8328f,#c65bb0)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Open Sans",Arial,sans-serif;overflow-x:clip}
+.band{padding:clamp(26px,4vw,56px) max(5vw,16px)}.alt{background:var(--card)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2,h3{font-family:Montserrat,Arial,sans-serif;font-weight:800;letter-spacing:-.01em;margin:0 0 10px;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,50px);line-height:1.05;max-width:36ch}h2{font-size:clamp(24px,3vw,32px);line-height:1.12}h3{font-size:22px;line-height:1.25}
+p{margin:0 0 10px;max-width:68ch}.lead{font-size:18px;color:var(--soft)}.small{font-size:14px;color:var(--soft)}
+fieldset{border:0;padding:0;margin:0}legend,label.t{font-weight:600;font-size:15px;padding:0;margin-bottom:6px;display:block}
+.seg{display:flex;flex-wrap:wrap;gap:6px}
+button{font:600 15px "Open Sans",Arial,sans-serif;min-height:44px;min-width:44px;padding:8px 12px;border-radius:8px;border:1px solid var(--faint);background:var(--bg);color:var(--ink);cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+button.go{background:var(--teal);border-color:var(--teal);color:light-dark(#fff,#0f1a19)}
+:is(button,input,textarea):focus-visible{outline:3px solid var(--coral);outline-offset:2px}
+input[type=range]{width:100%;height:32px;accent-color:var(--coral);margin:0}
+.ctl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 32px;margin:22px 0 10px;align-items:start}
+.ctl output{font:800 24px/1 Montserrat,Arial,sans-serif;color:var(--coral);font-variant-numeric:tabular-nums}
+.pri{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:18px 0 6px}
+.par{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 40px;margin-top:24px}
+.par>div{border-top:2px solid var(--ink);padding-top:14px}.par p{min-height:4.7em}
+.net{position:relative;height:400px}.net canvas{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+.big{font:800 34px/1.1 Montserrat,Arial,sans-serif;font-variant-numeric:tabular-nums}.big small{font:400 16px "Open Sans",Arial,sans-serif;color:var(--soft);letter-spacing:0}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--soft);margin:14px 0 0}
+.key span{display:inline-flex;align-items:center;gap:7px}.key i{width:12px;height:12px;border-radius:50%;background:var(--c)}.key i.l{height:3px;width:20px;border-radius:0}.key i.o{background:none;border:2px solid var(--c)}
+.graf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 44px;margin-top:20px}.graf svg{display:block;width:100%;height:270px}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:640px;margin-top:14px}th,td{padding:12px 24px 12px 0;text-align:left;vertical-align:top;border-bottom:1px solid var(--line)}thead th{font-family:Montserrat,Arial,sans-serif;font-weight:800;font-size:18px;border-bottom:2px solid var(--ink)}tbody th{font-weight:600;width:19%}td{width:27%}
+ol{margin:16px 0 0;padding-left:1.5em;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 56px}ol li{padding-left:6px}ol li::marker{font-weight:600;color:var(--coral)}
+.dec{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:30px 44px;margin-top:22px}.dec legend{font-size:17px;margin-bottom:2px}.dec label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;cursor:pointer}.dec input{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--teal)}
+textarea{font:15px/1.5 "Open Sans",Arial,sans-serif;width:100%;padding:12px;border-radius:8px;border:1px solid var(--faint);background:var(--bg);color:var(--ink);resize:vertical}
+@media(max-width:980px){.ctl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.par,.graf,.dec,ol{grid-template-columns:minmax(0,1fr)}.par p{min-height:0}.net{height:340px}}
+@media(max-width:560px){.ctl{grid-template-columns:minmax(0,1fr)}}
+</style></head><body>
+
+<section class="band"><div class="wrap">
+<h1>Como simular uma IST na rede: sem tempo ou com tempo</h1>
+<p class="lead">As duas redes abaixo são a mesma população, com o mesmo primeiro infectado e os mesmos contágios sorteados. Solte a infecção e compare até onde ela chega em cada alternativa.</p>
+<div class="ctl">
+ <fieldset><legend>Curva de preferência</legend><div class="seg" id="cu"></div></fieldset>
+ <div><label class="t" for="sp">Variação da preferência entre as fêmeas, σp</label><output id="spv" for="sp"></output><input id="sp" type="range" min="0" max="6" step="1"></div>
+ <div><label class="t" for="tt">Probabilidade de uma parceria transmitir, T</label><output id="ttv" for="tt"></output><input id="tt" type="range" min="5" max="100" step="5"></div>
+ <fieldset id="fco"><legend>Cópulas por parceria, na temporada com fim</legend><div class="seg" id="co"></div></fieldset>
+</div>
+<fieldset style="margin-bottom:16px"><legend>Como o tempo corre, na rede da direita</legend><div class="seg" id="re"></div></fieldset>
+<fieldset><legend>Primeiro infectado: escolha aqui, ou toque num indivíduo</legend><div class="seg" id="quem"><button data-q="max">O macho com mais parceiras</button><button data-q="um">Um macho com uma parceira</button><button data-q="f">Uma fêmea ao acaso</button></div></fieldset>
+<p id="info" class="small" style="margin-top:8px" aria-live="polite"></p>
+<div class="pri"><button class="go" id="solta">Soltar a infecção</button><button id="vinte">Soltar mais 20 vezes</button><button id="outra">Sortear outra população</button></div>
+<div class="par">
+ <div><h3>Sem tempo</h3><p>Cada parceria transmite ou não, num sorteio só. A infecção chega a todos os que estão ligados ao primeiro infectado por parcerias que transmitem.</p>
+  <div class="net" id="n0"><canvas role="img" aria-label="Rede com os infectados na alternativa sem tempo"></canvas></div><div class="big" id="b0"></div><p class="small" id="d0"></p></div>
+ <div><h3>Com tempo</h3><p id="rt"></p>
+  <div class="net" id="n1"><canvas role="img" aria-label="Rede com os infectados na alternativa com tempo"></canvas></div><div class="big" id="b1"></div>
+  <label class="small" for="sem" id="seml"></label><input id="sem" type="range" min="0" max="20" step="0.1"></div>
+</div>
+<div class="key"><span><i style="--c:var(--teal)"></i>macho infectado</span><span><i style="--c:var(--coral)"></i>fêmea infectada</span><span><i style="--c:var(--faint)"></i>não infectado</span><span><i class="o" style="--c:var(--faint)"></i>sem parceiro</span><span><i class="l" style="--c:var(--soft)"></i>parceria que transmitiu</span><span id="k3"><i class="o" style="--c:var(--c3)"></i>infectado só na alternativa sem tempo</span></div>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>O que cada alternativa deixa ver</h2>
+<div class="graf">
+ <div><h3>Infectados ao longo do tempo</h3><p class="small">A linha cheia é a rede com tempo. A tracejada é o número final sem tempo, que não tem semanas.</p><svg id="g0" role="img"></svg></div>
+ <div><h3>Número final em cada repetição</h3><p class="small">Cada ponto é uma infecção solta nesta rede, com este primeiro infectado. O ponto grande é a última.</p><svg id="g1" role="img"></svg></div>
+</div>
+<div class="scroll"><table style="min-width:860px"><thead><tr><th></th><th>Sem tempo</th><th>Com tempo: cada infectado tenta uma vez</th><th>Com tempo: temporada com fim</th></tr></thead><tbody>
+<tr><th>Quantos se infectam</th><td>Todos os ligados ao primeiro infectado por parcerias que transmitem.</td><td>O mesmo número que sem tempo.</td><td>O mesmo número ou menos: quem se infecta tarde já teve parte das suas cópulas.</td></tr>
+<tr><th>Quanto importa quem foi o primeiro</th><td>Dá para medir. Um sorteio serve para os 400 primeiros infectados possíveis.</td><td>Dá para medir. Os tempos se calculam para cada primeiro infectado.</td><td>Dá para medir. Cada primeiro infectado precisa da sua simulação.</td></tr>
+<tr><th>Quanto demora</th><td>Só em passos, de um infectado ao seguinte.</td><td>Em semanas, até a última transmissão.</td><td>Em semanas, até no máximo o fim da temporada.</td></tr>
+<tr><th>O que é preciso escolher</th><td>T, a probabilidade de uma parceria transmitir.</td><td>T e o tempo entre se infectar e tentar transmitir.</td><td>T, quantas cópulas tem cada parceria, quando elas acontecem e quanto dura a temporada.</td></tr>
+<tr><th>O que fica de fora</th><td>A ordem das cópulas e o fim da temporada.</td><td>As cópulas anteriores à infecção e o fim da temporada.</td><td>Parcerias que começam ou terminam no meio da temporada.</td></tr>
+</tbody></table></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>O processo proposto</h2>
+<p>A pergunta: quando as fêmeas variam mais na sua preferência, a infecção chega a mais ou a menos indivíduos? O passo 3 é o que muda entre as alternativas.</p>
+<ol>
+<li><b>As fêmeas montam a rede</b>, com a regra do Estudo 1. São redes novas, e elas não mudam depois de montadas.</li>
+<li><b>Um indivíduo se infecta.</b> Pode ser qualquer um dos 400, com muitos parceiros, poucos ou nenhum.</li>
+<li><b>A infecção passa entre parceiros</b>, com a mesma probabilidade do macho para a fêmea e da fêmea para o macho. Ninguém se cura.</li>
+<li><b>Medimos três coisas:</b> quantos se infectam, quanto isso muda conforme o primeiro infectado e quanto demora.</li>
+<li><b>Comparamos</b> os valores de σp e as quatro curvas. A aleatória é a referência, porque nela as fêmeas aceitam todos os machos com a mesma probabilidade.</li>
+<li><b>Procuramos a causa.</b> Reconectamos as parcerias ao acaso, e cada indivíduo mantém o seu número de parceiros. Se o resultado muda, importa quem acasala com quem, além de quantos parceiros cada um tem.</li>
+</ol>
+</div></section>
+
+<section class="band alt"><div class="wrap">
+<h2>Decisões para a nossa conversa</h2>
+<p>Marque uma opção em cada pergunta. O texto no fim junta as respostas.</p>
+<div class="dec" id="dec"></div>
+<label class="t" for="nota" style="margin-top:26px">Observações</label><textarea id="nota" rows="3"></textarea>
+<label class="t" for="txt" style="margin-top:20px">Resumo das decisões</label><textarea id="txt" rows="9" readonly></textarea>
+<div class="pri"><button class="go" id="copia">Copiar o resumo</button><span class="small" id="ok" aria-live="polite"></span></div>
+</div></section>
+
+<section class="band"><div class="wrap">
+<h2>Como ler esta página</h2>
+<p>É uma ilustração, e não traz resultados do estudo. Cada infecção é sorteada no navegador, numa rede só. Um padrão visto aqui pode vir do acaso do sorteio.</p>
+<p>A rede usa a regra do Estudo 1, com 200 machos e 200 fêmeas, σz = 1, A_max = 20 e k = 5. São os valores do artigo anterior da IST, usados aqui como exemplo. A escolha para o artigo novo está nas decisões acima.</p>
+<p>Quando cada infectado tenta uma vez com cada parceiro, a espera até a tentativa é sorteada, com média de 2 semanas. Na temporada com fim, são 20 semanas e as cópulas caem em momentos sorteados. Os dois valores são só exemplos. Com mais cópulas por parceria, cada uma transmite com probabilidade menor, de modo que a parceria inteira continua transmitindo com probabilidade T.</p>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),SG=[.2,.5,.8,1,1.2,1.5,2],CU=["Aleatória","Gaussiana","Sigmoide","Disruptiva"],NC=[1,2,5,10],SEM=20,ESP=2,RE=["Cada infectado tenta uma vez com cada parceiro","As cópulas têm data, e a temporada termina"],RT=["Quem se infecta espera um tempo e tenta transmitir uma vez a cada parceiro. A simulação para quando não há mais tentativas.","Cada cópula acontece num momento da temporada. Um indivíduo só transmite nas cópulas que tem depois de se infectar."];
+const f=(v,d=0)=>v.toLocaleString("pt-BR",{minimumFractionDigits:d,maximumFractionDigits:d});
+const col=v=>{const e=document.createElement("i");e.style.color=`var(${v})`;document.body.append(e);const c=getComputedStyle(e).color;e.remove();return c};
+const gen=s=>()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const acepta=(c,z,p,s)=>c===0?.5:c===1?Math.exp(-s*(z-p)**2):c===2?1/(1+Math.exp(-s*(z-p))):1-Math.exp(-s*(z-p)**2);
+function red(c,sp,sz,A,k,sd){
+ const n=200,g=gen(sd),nor=()=>Math.sqrt(-2*Math.log(1-g()))*Math.cos(2*Math.PI*g()),rep=h=>Array.from({length:n},h);
+ const z=rep(()=>Math.max(0,5+sz*nor())),p=rep(()=>Math.max(0,5+sp*nor())),s=rep(()=>Math.max(0,2+.2*nor())),E=[],dg=Array(2*n).fill(0),pa=[...Array(2*n).keys()];
+ const ra=x=>{while(pa[x]!==x)x=pa[x]=pa[pa[x]];return x};
+ for(let i=0;i<n;i++){const h=gen(sd*1000+i),o=[...Array(n).keys()],ok=[];
+  for(let j=0;j<A;j++){const r=j+Math.floor(h()*(n-j));[o[j],o[r]]=[o[r],o[j]];const q=acepta(c,z[o[j]],p[i],s[i]);if(h()<=q)ok.push([o[j],q])}
+  ok.sort((a,b)=>b[1]-a[1]).slice(0,k).forEach(([m])=>{E.push([m,i]);dg[m]++;dg[n+i]++;pa[ra(m)]=ra(n+i)})}
+ const T={};for(let i=0;i<2*n;i++)if(dg[i])T[ra(i)]=(T[ra(i)]||0)+1;
+ const ts=Object.entries(T).sort((a,b)=>b[1]-a[1]);
+ return{z,p,E,dg,lab:pa.map((_,i)=>ra(i)),T,big:ts.length?+ts[0][0]:-1,tribos:ts.length,maior:ts.length?ts[0][1]/4:0,machos_sem:dg.slice(0,n).filter(d=>!d).length/2,femeas_sem:dg.slice(n).filter(d=>!d).length/2}}
+
+/* Uma infecção, com os mesmos contágios sorteados em todas as alternativas. Cada parceria tem n cópulas, e
+   cada uma transmite com b = 1-(1-T)^(1/n): a parceria inteira transmite com probabilidade T.
+   Sem tempo: vale toda parceria com ao menos uma cópula que transmite.
+   regra 0: as mesmas parcerias, cada uma com uma espera sorteada a partir da infecção de um dos dois.
+   regra 1: a cópula só conta se um dos dois já estava infectado no momento dela. */
+function solta(R,ini,T,n,sd,regra){
+ const g=gen(sd),b=1-(1-T)**(1/n),ev=[],viz=Array.from({length:400},()=>[]);
+ R.E.forEach(([m,h])=>{let a=false;for(let j=0;j<n;j++){const t=g()*SEM;if(g()<b){a=true;ev.push([t,m,200+h])}}const e=-ESP*Math.log(1-g());if(a){viz[m].push([200+h,e]);viz[200+h].push([m,e])}});
+ const passo=Array(400).fill(-1),fila=[ini],arv=[];passo[ini]=0;for(let q=0;q<fila.length;q++)for(const[v]of viz[fila[q]])if(passo[v]<0){passo[v]=passo[fila[q]]+1;arv.push([fila[q],v]);fila.push(v)}
+ const quando=Array(400).fill(1/0),tr=[];quando[ini]=0;
+ if(regra)ev.sort((a,b)=>a[0]-b[0]).forEach(([t,m,h])=>{const im=quando[m]<=t,ih=quando[h]<=t;if(im!==ih){const de=im?m:h,pa=im?h:m;quando[pa]=t;tr.push([de,pa,t])}});
+ else{const pend=viz[ini].map(([v,e])=>[e,ini,v]);while(pend.length){let k=0;for(let i=1;i<pend.length;i++)if(pend[i][0]<pend[k][0])k=i;const[t,de,pa]=pend.splice(k,1)[0];if(quando[pa]<=t)continue;quando[pa]=t;tr.push([de,pa,t]);viz[pa].forEach(([v,e])=>{if(quando[v]===1/0)pend.push([t+e,pa,v])})}}
+ return{passo,arv,quando,tr,n0:fila.length,n1:tr.length+1,passos:Math.max(...passo),fim:regra?SEM:Math.max(1,Math.ceil(tr.length?tr.at(-1)[2]:0))}}
+self.__m={red,solta};
+
+const st={c:1,p:3,T:40,n:1,w:0,r:0};let seed=20271,run=1,ini=0,R=null,I=null,PT=[[],[]],hist=[],anim=0;
+const quieto=matchMedia("(prefers-reduced-motion:reduce)");
+function dibuja(k){
+ const box=$("n"+k),cv=box.firstElementChild,W=box.clientWidth,H=box.clientHeight,dp=devicePixelRatio||1;if(!W)return;cv.width=W*dp;cv.height=H*dp;const g=cv.getContext("2d");g.scale(dp,dp);
+ const C={t:col("--teal"),h:col("--coral"),f:col("--faint"),o:col("--c3"),s:col("--soft"),i:col("--ink")};
+ const y1=H*.37,y2=H*.63,nb=Math.floor((W-20)/7),bw=(W-20)/nb,P=PT[k]=Array(400);
+ const pilha=(v,of,y,dir,hh)=>{const B={};v.forEach((q,i)=>{const b=Math.min(nb-1,Math.floor(Math.min(q,10)/10*nb));(B[b]=B[b]||[]).push(i)});const mx=Math.max(...Object.values(B).map(b=>b.length)),s=Math.min(7,hh/mx);for(const b in B)B[b].sort((a,c)=>R.dg[of+c]-R.dg[of+a]).forEach((i,j)=>P[of+i]=[10+(+b+.5)*bw,y+dir*(5+j*s)])};
+ pilha(R.z,0,y1,-1,y1-34);pilha(R.p,200,y2,1,H-y2-34);
+ const lin=(L,c,w,a)=>{g.strokeStyle=c;g.lineWidth=w;g.globalAlpha=a;g.beginPath();L.forEach(([a,b])=>{const m=Math.min(a,b),h=Math.max(a,b);g.moveTo(P[m][0],y1);g.lineTo(P[h][0],y2)});g.stroke();g.globalAlpha=1};
+ lin(R.E.map(([m,h])=>[m,200+h]),C.f,1,.28);
+ if(I)lin(k?I.tr.filter(t=>t[2]<=st.w):I.arv,C.s,1.4,.75);
+ P.forEach(([x,y],i)=>{const inf=I?(k?I.quando[i]<=st.w:I.passo[i]>=0):i===ini;g.beginPath();g.arc(x,y,i===ini?6.5:3,0,7);
+  if(inf){g.fillStyle=i<200?C.t:C.h;g.fill()}else if(R.dg[i]){g.fillStyle=C.f;g.fill()}else{g.strokeStyle=C.f;g.lineWidth=1.3;g.stroke()}
+  if(k&&I&&st.r&&st.w>=I.fim&&!inf&&I.passo[i]>=0){g.beginPath();g.arc(x,y,3.6,0,7);g.strokeStyle=C.o;g.lineWidth=2;g.stroke()}
+  if(i===ini){g.strokeStyle=C.i;g.lineWidth=2.5;g.stroke()}});
+ g.fillStyle=C.s;g.font='14px "Open Sans",Arial';g.fillText("Machos, por seu traço",2,14);g.fillText("Fêmeas, por sua preferência",2,H-6)}
+const ate=()=>I.quando.filter(t=>t<=st.w).length,ind=n=>n===1?"infectado":"infectados";
+function textos(){
+ const d=R.dg[ini],h=ini>=200;$("info").textContent=`${h?"Fêmea com preferência":"Macho com traço"} ${f(h?R.p[ini-200]:R.z[ini],1)}, com ${d===0?"nenhum":f(d)} ${h?(d>1?"parceiros":"parceiro"):(d>1?"parceiras":"parceira")}.`.replace("nenhum parceira","nenhuma parceira");
+ $("b0").innerHTML=I?`${f(I.n0)} <small>${ind(I.n0)}, de 400</small>`:"<small>Solte a infecção para ver</small>";
+ $("d0").textContent=I?(I.passos?`A infecção passou por até ${I.passos} ${I.passos>1?"passos":"passo"} a partir do primeiro infectado.`:"A infecção não passou do primeiro infectado."):"";
+ const n=I?ate():0;$("b1").innerHTML=I?`${f(n)} <small>${ind(n)}, de 400</small>`:"<small>Solte a infecção para ver</small>";
+ const u=I&&I.tr.length?I.tr.at(-1)[2]:0;$("seml").textContent=I?`Semana ${f(st.w)}${st.r?" de "+SEM:""}. `+(st.w<I.fim?"Arraste para avançar ou voltar.":u?`A última transmissão foi na semana ${f(u,1)}.`:"Não houve nenhuma transmissão."):"Semana";
+ $("sem").max=I?I.fim:SEM;$("sem").value=st.w;$("sem").disabled=!I;$("sem").setAttribute("aria-valuetext",`semana ${f(st.w)}`)}
+function graficos(){
+ let s=$("g0"),W=s.clientWidth,H=s.clientHeight;if(!W)return;const tx=(x,y,t,a="middle",e="")=>`<text x="${x}" y="${y}" text-anchor="${a}" font-size="13" fill="var(--soft)" ${e}>${t}</text>`;
+ {const mx=Math.max(10,I?I.n0:0,I?I.n1:0),q=[2,5,10,20,50,100].find(v=>mx/v<=5),top=Math.ceil(mx/q)*q,D=I?I.fim:SEM,ps=[1,2,5,10,20].find(v=>D/v<=6)||50,x=v=>44+(W-60)*v/D,y=v=>24+(H-68)*(1-v/top);let h="";
+ for(let v=0;v<=top;v+=q)h+=`<line x1="44" x2="${W-16}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/>`+tx(38,y(v)+4,v,"end");
+ for(let v=0;v<=D;v+=ps)h+=tx(x(v),H-24,v);h+=tx(x(D/2),H-5,"semana")+tx(2,12,"infectados","start");
+ if(I){h+=`<line x1="44" x2="${W-16}" y1="${y(I.n0)}" y2="${y(I.n0)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="7 5"/>`;let d=`M${x(0)},${y(1)}`,n=1;I.tr.filter(t=>t[2]<=st.w).forEach(t=>{d+=`H${x(t[2]).toFixed(1)}V${y(++n).toFixed(1)}`});d+=`H${x(st.w)}`;h+=`<path d="${d}" fill="none" stroke="var(--c1)" stroke-width="2.5"/><circle cx="${x(st.w)}" cy="${y(n)}" r="4.5" fill="var(--c1)"/>`;
+  h+=`<text x="50" y="${y(I.n0)-7}" font-size="14" font-weight="600" fill="var(--ink)" stroke="var(--card)" stroke-width="5" paint-order="stroke">sem tempo: ${I.n0}</text>`}
+ s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.setAttribute("aria-label",I?`Com tempo: ${I.n1} infectados no fim. Sem tempo: ${I.n0}.`:"Ainda sem infecção");s.innerHTML=h}
+ s=$("g1");W=s.clientWidth;H=s.clientHeight;const x=v=>14+(W-28)*v/400;let h="";
+ for(let v=0;v<=400;v+=100)h+=`<line x1="${x(v)}" x2="${x(v)}" y1="26" y2="${H-42}" stroke="var(--line)"/>`+tx(x(v),H-24,v);h+=tx(x(200),H-5,"infectados no fim, de 400");
+ [["Sem tempo",0,"--ink"],["Com tempo",1,"--c1"]].forEach(([n,k,c])=>{const y0=k?H*.62:H*.27;h+=`<text x="14" y="${y0-26}" font-size="14" font-weight="600" fill="var(--ink)">${n}</text>`;hist.forEach((r,i)=>{const u=i===hist.length-1;h+=`<circle cx="${x(r[k])}" cy="${y0+((i*7)%11-5)*3}" r="${u?7:4}" fill="var(${c})" opacity="${u?1:.4}"/>`})});
+ s.setAttribute("viewBox",`0 0 ${W} ${H}`);s.setAttribute("aria-label",`${hist.length} repetições`);s.innerHTML=h}
+function pinta(){dibuja(0);dibuja(1);textos();graficos()}
+function limpa(){cancelAnimationFrame(anim);I=null;hist=[];st.w=0;pinta()}
+function nova(){R=red(st.c,SG[st.p],1,20,5,seed);escolhe("max")}
+function escolhe(q){const m=[...Array(200).keys()];let l;
+ if(q==="max")l=[m.reduce((a,b)=>R.dg[b]>R.dg[a]?b:a)];else if(q==="um"){l=m.filter(i=>R.dg[i]===1);if(!l.length){const k=Math.min(...m.map(i=>R.dg[i]).filter(Boolean));l=m.filter(i=>R.dg[i]===k)}}else l=m.map(i=>200+i);
+ ini=l[Math.floor(Math.random()*l.length)];limpa()}
+const corre=()=>{I=solta(R,ini,st.T/100,st.n,seed*7919+run++,st.r);hist.push([I.n0,I.n1]);if(hist.length>300)hist.shift()};
+$("solta").onclick=()=>{cancelAnimationFrame(anim);corre();if(quieto.matches){st.w=I.fim;return pinta()}st.w=0;pinta();const t0=performance.now(),q=t=>{st.w=Math.min(I.fim,Math.max(0,(t-t0)/6000*I.fim));dibuja(1);textos();graficos();if(st.w<I.fim)anim=requestAnimationFrame(q)};anim=requestAnimationFrame(q)};
+$("vinte").onclick=()=>{cancelAnimationFrame(anim);for(let i=0;i<20;i++)corre();st.w=I.fim;pinta()};
+$("outra").onclick=()=>{seed++;nova()};
+$("quem").onclick=e=>{const b=e.target.closest("button");if(b)escolhe(b.dataset.q)};
+$("sem").oninput=e=>{cancelAnimationFrame(anim);st.w=+e.target.value;pinta()};
+[0,1].forEach(k=>$("n"+k).firstElementChild.addEventListener("click",e=>{const b=e.target.getBoundingClientRect(),x=e.clientX-b.left,y=e.clientY-b.top;let q=18,s=-1;PT[k].forEach((t,i)=>{const d=Math.hypot(t[0]-x,t[1]-y);if(d<q){q=d;s=i}});if(s>=0){ini=s;limpa()}}));
+const seg=(id,L,k,rot,fim)=>{const b=$(id);b.innerHTML=L.map((v,i)=>`<button data-i="${i}">${rot(v)}</button>`).join("");const m=()=>[...b.children].forEach((e,i)=>e.setAttribute("aria-pressed",(k==="c"||k==="r"?i:L[i])===st[k]));b.onclick=e=>{const t=e.target.closest("button");if(!t)return;st[k]=k==="c"||k==="r"?+t.dataset.i:L[+t.dataset.i];m();fim()};m()};
+seg("cu",CU,"c",v=>v,()=>nova());seg("co",NC,"n",v=>v,limpa);
+const regra=()=>{$("rt").textContent=RT[st.r];$("fco").hidden=!st.r;$("k3").hidden=!st.r;limpa()};seg("re",RE,"r",v=>v,regra);
+const val=()=>{$("sp").value=st.p;$("spv").textContent=f(SG[st.p],1);$("sp").setAttribute("aria-valuetext",f(SG[st.p],1));$("tt").value=st.T;$("ttv").textContent=f(st.T/100,2);$("tt").setAttribute("aria-valuetext",f(st.T/100,2))};
+$("sp").oninput=e=>{st.p=+e.target.value;val();nova()};$("tt").oninput=e=>{st.T=+e.target.value;val();limpa()};
+
+const DEC=[
+["O tempo entra no modelo?","Contar os passos não muda o número final de infectados.",["Sem tempo","Sem tempo, contando os passos","Com tempo: cada infectado tenta uma vez com cada parceiro","Com tempo: as cópulas têm data, e a temporada termina","Sem tempo na análise principal, com tempo no material suplementar"]],
+["Se as cópulas têm data, quantas por parceria?","Com mais cópulas, quem se infecta tarde ainda tem ocasiões de transmitir.",["Uma","Um número fixo, maior que um","Um número sorteado para cada parceria","As cópulas não têm data"]],
+["Que σz usar?","O Estudo 1 tem sete valores, de 0,2 a 2. A razão da escolha fica escrita antes de simular.",["σz = 1, como em Millan et al. (2020)","σz = 1, com outros valores no material suplementar","Outro valor"]],
+["Que k usar?","É o máximo de parceiros por fêmea. O artigo anterior usou 5.",["k = 5","k = 5, com 10 e 20 no material suplementar","Outro valor"]],
+["Que A_max usar?","É quantos machos cada fêmea encontra. O artigo anterior usou 20 como valor principal.",["Só A_max = 20","O gradiente inteiro, de 5 a 200","Outros valores"]]];
+$("dec").innerHTML=DEC.map(([q,d,o],i)=>`<fieldset><legend>${q}</legend><p class="small">${d}</p>${o.map((t,j)=>`<label><input type="radio" name="d${i}" value="${j}"><span>${t}</span></label>`).join("")}</fieldset>`).join("");
+const resumo=()=>{$("txt").value=DEC.map(([q,,o],i)=>{const e=document.querySelector(`[name=d${i}]:checked`);return`${q} ${e?o[+e.value]+".":"(em aberto)"}`}).join("\n")+($("nota").value.trim()?`\nObservações: ${$("nota").value.trim()}`:"");$("ok").textContent=""};
+$("dec").onchange=resumo;$("nota").oninput=resumo;resumo();
+$("copia").onclick=async()=>{try{await navigator.clipboard.writeText($("txt").value);$("ok").textContent="Copiado."}catch{$("txt").focus();$("txt").select();$("ok").textContent="O texto está selecionado: copie com o teclado."}};
+val();nova();regra();
+new ResizeObserver(pinta).observe($("n0"));new MutationObserver(pinta).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});matchMedia("(prefers-color-scheme:dark)").addEventListener("change",pinta);
+}
+</script>
+</body></html>

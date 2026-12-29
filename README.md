@@ -63,6 +63,7 @@ redes em cada uma.
 | `05_Estudo1_dados_da_pagina.R` | O efeito do σp em cada medida, e a montagem da página interativa |
 | `Estudo1_interativo_modelo.html` | O texto e o código da página, sem os dados |
 | `Estudo1_interativo.html` | A página pronta, em espanhol, gerada pelo script 05: abre com dois cliques |
+| `Proposta_IST_interativa.html` | Proposta para discutir com o Miúdo: a IST sem tempo e com tempo, como ilustração e sem resultados |
 | `Resultados/Estudo1/Dados/` | As redes: uma linha por rede, com as suas medidas |
 | `Resultados/Estudo1/Revisao/` | As tabelas e as figuras da revisão |
 | `NOTA_00_linha_do_tempo.md` | As decisões, com data, e o que continua aberto |

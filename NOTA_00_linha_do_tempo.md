@@ -363,6 +363,24 @@ quantas combinações a medida desce / não muda / sobe:
 
 O σz e o k da IST continuam por escolher.
 
+## 28 de dezembro de 2026, noite: a proposta da IST, sem tempo e com tempo (nada decidido)
+
+`Proposta_IST_interativa.html` serve para a conversa com o Miúdo. Mostra a mesma
+rede, com o mesmo primeiro infectado e os mesmos contágios sorteados, em três
+alternativas:
+
+1. **Sem tempo.** A infecção chega a todos os ligados ao primeiro infectado por
+   parcerias que transmitem. Dá para contar os passos, mas não as semanas.
+2. **Com tempo, cada infectado tenta uma vez com cada parceiro.** O número final é
+   o mesmo da alternativa 1, e a simulação dá também quanto demora.
+3. **Com tempo, as cópulas têm data e a temporada termina.** O número final é igual
+   ou menor, porque quem se infecta tarde já teve parte das suas cópulas.
+
+A página é uma ilustração e não traz resultados. Usa σz = 1, A_max = 20 e k = 5
+como exemplo, do artigo anterior. As 20 semanas de temporada e a espera média de 2
+semanas são exemplos sem base biológica. Continuam abertos o tempo, o número de
+cópulas por parceria, o σz, o k e o A_max.
+
 ---
 
 ## O que está decidido

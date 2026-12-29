@@ -96,7 +96,13 @@ summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:
 <p>Comparar solo los extremos de σp esconde un punto intermedio. Una explicación posible: si las hembras varían menos que los machos, los machos de rasgo extremo no le gustan a ninguna. Si varían más, muchas hembras buscan machos que no existen, y se quedan sin pareja ellas y también algunos machos.</p>
 <p>La figura muestra, para cada σz, qué σp dejó menos machos sin pareja. El número es en cuántas de las 18 combinaciones de A_max y k ocurrió. Ese σp nunca baja cuando σz sube, y con A_max = 200 y k = 5 es igual a σz en los siete valores.</p>
 <p class="small">En la diagonal, σp = σz. La mayoría de los círculos está en la diagonal o por encima. El valor más alto simulado es σp = 2, así que en la fila de arriba el mínimo real puede estar más allá.</p></div><div id="mt"><svg role="img" aria-label="Valor de σp con menos machos sin pareja, para cada σz, con la curva gaussiana"></svg></div></div>
-<p style="margin-top:30px"><b>Lo que esto puede significar para una IST.</b> La variación de la preferencia tiene dos efectos que pueden ir en sentidos opuestos: hay menos machos con muchísimas parejas, y a la vez, con la gaussiana, la población se divide en más grupos y la infección no puede pasar de uno a otro. Cuál pesa más se mide en la etapa siguiente, con la IST sobre redes nuevas de este mismo diseño.</p>
+<div style="margin-top:34px;max-width:72ch"><h3 style="font-size:22px">Lo que esto puede significar para una IST</h3>
+<p>La infección pasa de un individuo a otro solo si son pareja. Por eso, quién se aparea con quién decide hasta dónde puede llegar. Cuando las hembras varían más en su preferencia, tres cambios de la red pueden afectar a la infección:</p>
+<p><b>Menos machos con muchas parejas: puede frenarla.</b> Un macho con muchas parejas, si se infecta, puede contagiar a muchas hembras. Cuando los apareamientos se reparten entre más machos, cada uno contagia a menos.</p>
+<p><b>Más machos con pareja: puede favorecerla.</b> Un macho sin pareja no se puede infectar. Cuando más machos se aparean, más individuos quedan expuestos.</p>
+<p><b>Más tribus, sobre todo con la gaussiana: puede frenarla.</b> Entre dos tribus no hay ninguna pareja. Una infección que empieza en un individuo se queda en su tribu, y el tamaño de esa tribu es el máximo de infectados posible.</p>
+<p>Un ejemplo con la gaussiana, σz = 1 y k = 5, al pasar de σp = 0,2 a σp = 2. Si cada hembra evalúa 20 machos, la tribu más grande pasa de <span data-t="2,0"></span> a <span data-t="2,6"></span> individuos, de 400: la infección podría llegar a un poco más de individuos. Si cada hembra evalúa los 200, encuentra a los machos más parecidos a su preferencia, y la tribu más grande pasa de <span data-t="5,0"></span> a <span data-t="5,6"></span>: la infección podría llegar a muchos menos.</p>
+<p class="small">Son expectativas a partir de la forma de la red. Todavía no simulé la IST. La etapa siguiente mide cuál de los tres cambios pesa más, con redes nuevas de este mismo diseño.</p></div>
 </div></section>
 
 <section class="band alt"><div class="wrap">
@@ -274,6 +280,7 @@ $("otra").addEventListener("click",()=>{seed++;todo()});
 function todo(){R=red(st.c,SG[st.p],SG[st.z],N.a[st.a],N.k[st.k],seed);sel=null;$("sp").value=st.p;$("spv").textContent=SG[st.p].toLocaleString("es",{minimumFractionDigits:1});$("sp").setAttribute("aria-valuetext",SG[st.p]);
  document.querySelectorAll("[data-s] button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===st[b.parentNode.dataset.s]));dibuja();info();nums();lineas();mapa()}
 $("dl").innerHTML=Object.values(M).map(v=>`<div><dt>${v[0]}</dt><dd>${v[1]}</dd></div>`).join("");
+document.querySelectorAll("[data-t]").forEach(e=>{const[a,p]=e.dataset.t.split(",").map(Number);e.textContent=Math.round(4*D.med.maior.m[ix(1,p,3,a,0)])});
 $("nred").textContent=D.redes.toLocaleString("es");
 todo();acep();minimo();
 const ro=new ResizeObserver(()=>{dibuja();lineas();acep();minimo()});ro.observe(box);

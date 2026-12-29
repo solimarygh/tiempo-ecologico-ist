@@ -73,6 +73,10 @@ if (file.exists(modelo)) {
     , .(sp = sigma_p[which.min(media)]), by = .(sigma_z, encounters_n, k_fixo)][order(sigma_z)]
   stopifnot(all(mn[, all(diff(sp) >= 0), by = .(encounters_n, k_fixo)]$V1),
             mn[encounters_n == 200 & k_fixo == 5, all(sp == sigma_z)])
+  # O exemplo da IST: a maior tribo cresce pouco com A_max = 20 e cai para menos da metade com 200
+  mt <- function(am) e[medida == "maior" & tipo_selecao == "gaussian" & sigma_z == 1 & k_fixo == 5 & encounters_n == am]
+  stopifnot(mt(20)$efeito == "sobe", mt(20)$media_2 < 1.1 * mt(20)$media_02,
+            mt(200)$media_2 < 0.5 * mt(200)$media_02)
   ef <- vapply(medidas, function(m) sprintf('"%s":{%s}', m, paste(cont[medida == m,
     sprintf('"%s":[%d,%d,%d]', tipo_selecao, desce, nao_muda, sobe)], collapse = ",")), "")
   json <- sprintf('{"redes":%d,\n"efeito":{%s},\n"med":{%s}}', nrow(x),
